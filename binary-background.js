@@ -4,7 +4,7 @@ const rotation = 16 * Math.PI / 180;
 const signature = '01101101 01101001 01101011 01100101 01101100 00100000 01100001 01110010 01110010 01101001 01111010 01100001 01100010 01100001 01101100 01100001 01100111 01100001 ';
 const loopRows = 6;
 const reactive = background.hasAttribute('data-reactive');
-if (reactive) pattern.style.setProperty('--binary-period', signature.length);
+if (reactive) pattern.style.setProperty('--binary-period', loopRows);
 let previousColumns = 0;
 let previousRows = 0;
 let patternLines = [];
@@ -14,8 +14,8 @@ function renderPattern() {
   const { fontSize, lineHeight } = getComputedStyle(pattern);
   const rowWidth = width * Math.cos(rotation) + height * Math.sin(rotation);
   const patternHeight = height * Math.cos(rotation) + width * Math.sin(rotation);
-  const columns = Math.ceil(rowWidth / (parseFloat(fontSize) * 0.57)) + 12 + (reactive ? signature.length : 0);
-  const rows = Math.ceil(patternHeight / parseFloat(lineHeight)) + loopRows + 4;
+  const columns = Math.ceil(rowWidth / (parseFloat(fontSize) * 0.57)) + 12;
+  const rows = Math.ceil(patternHeight / parseFloat(lineHeight)) + loopRows + 4 + (reactive ? loopRows : 0);
   if (columns === previousColumns && rows === previousRows) return;
   previousColumns = columns;
   previousRows = rows;
@@ -171,8 +171,8 @@ function initReactiveBackground() {
   }
 
   function drawDigits(target, { x, y }, reach, offset, getInfluence, lift, opacity) {
-    const { centerX, centerY, originY, advance, lineHeight, glyphWidth, glyphHeight, scale } = geometry;
-    const originX = geometry.originX + offset;
+    const { centerX, centerY, originX, advance, lineHeight, glyphWidth, glyphHeight, scale } = geometry;
+    const originY = geometry.originY + offset;
     const cursorX = x - centerX;
     const cursorY = y - centerY;
     const localX = cursorX * cos - cursorY * sin;
@@ -251,7 +251,7 @@ function initReactiveBackground() {
     frame = null;
     const animation = pattern.getAnimations().find(effect => effect.animationName === 'binary-drift');
     const progress = animation?.effect.getComputedTiming().progress ?? 0;
-    const offset = (progress - .5) * geometry.advance * signature.length;
+    const offset = (.5 - progress) * geometry.lineHeight * loopRows;
     const drifting = animation?.playState === 'running';
     paintPulses(now, offset);
     paintHover(now, offset, drifting);

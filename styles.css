@@ -86,18 +86,17 @@ button { cursor: pointer; }
   color: var(--ink);
   opacity: .045;
   font: 500 .875rem/1.4375rem var(--font-bits);
-  --binary-spacing: .16em;
-  letter-spacing: var(--binary-spacing);
+  letter-spacing: .16em;
 }
 .binary-background[data-reactive] pre {
-  --binary-travel: calc(var(--binary-period, 0) * (1ch + var(--binary-spacing)));
-  transform: translate(-50%, -50%) rotate(-16deg) translateX(calc(var(--binary-travel) / -2));
+  --binary-travel: calc(var(--binary-period, 0) * 1lh);
+  transform: translate(-50%, -50%) rotate(-16deg) translateY(calc(var(--binary-travel) / 2));
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .binary-background[data-reactive] pre { animation: binary-drift 90s linear infinite; }
+  .binary-background[data-reactive] pre { animation: binary-drift 12s linear infinite; }
   .binary-background[data-paused] pre { animation-play-state: paused; }
   @keyframes binary-drift {
-    to { transform: translate(-50%, -50%) rotate(-16deg) translateX(calc(var(--binary-travel) / 2)); }
+    to { transform: translate(-50%, -50%) rotate(-16deg) translateY(calc(var(--binary-travel) / -2)); }
   }
 }
 .binary-wave { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; color: var(--accent); }
