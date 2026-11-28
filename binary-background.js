@@ -3,6 +3,8 @@ const pattern = background.querySelector('pre');
 const rotation = 16 * Math.PI / 180;
 const signature = '01101101 01101001 01101011 01100101 01101100 00100000 01100001 01110010 01110010 01101001 01111010 01100001 01100010 01100001 01101100 01100001 01100111 01100001 ';
 const loopRows = 6;
+const reactive = background.hasAttribute('data-reactive');
+if (reactive) pattern.style.setProperty('--binary-period', signature.length);
 let previousColumns = 0;
 let previousRows = 0;
 let patternLines = [];
@@ -12,7 +14,7 @@ function renderPattern() {
   const { fontSize, lineHeight } = getComputedStyle(pattern);
   const rowWidth = width * Math.cos(rotation) + height * Math.sin(rotation);
   const patternHeight = height * Math.cos(rotation) + width * Math.sin(rotation);
-  const columns = Math.ceil(rowWidth / (parseFloat(fontSize) * 0.57)) + 12;
+  const columns = Math.ceil(rowWidth / (parseFloat(fontSize) * 0.57)) + 12 + (reactive ? signature.length : 0);
   const rows = Math.ceil(patternHeight / parseFloat(lineHeight)) + loopRows + 4;
   if (columns === previousColumns && rows === previousRows) return;
   previousColumns = columns;
@@ -125,8 +127,8 @@ function initReactiveBackground() {
     canvas.hidden = pulseCanvas.hidden = true;
   }
 
-  function paintHover(now) {
-    if (!pointer || (!hoverDirty && leavingAt === undefined)) return;
+  function paintHover(now, offset, drifting) {
+    if (!pointer || (!drifting && !hoverDirty && leavingAt === undefined)) return;
     const elapsed = leavingAt === undefined ? 0 : Math.max(0, now - leavingAt);
     const fade = Math.max(0, 1 - elapsed / 190);
     if (!fade) {
@@ -162,14 +164,15 @@ function initReactiveBackground() {
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.setTransform(scale, 0, 0, scale, (centerX - canvasX) * scale, (centerY - canvasY) * scale);
     context.rotate(-rotation);
-    drawDigits(context, pointer, radius, (distanceSquared) => {
+    drawDigits(context, pointer, radius, offset, (distanceSquared) => {
       const falloff = Math.max(0, 1 - distanceSquared / radiusSquared);
       return falloff * Math.sqrt(falloff) * strength;
     }, lift, hoverOpacity);
   }
 
-  function drawDigits(target, { x, y }, reach, getInfluence, lift, opacity) {
-    const { centerX, centerY, originX, originY, advance, lineHeight, glyphWidth, glyphHeight, scale } = geometry;
+  function drawDigits(target, { x, y }, reach, offset, getInfluence, lift, opacity) {
+    const { centerX, centerY, originY, advance, lineHeight, glyphWidth, glyphHeight, scale } = geometry;
+    const originX = geometry.originX + offset;
     const cursorX = x - centerX;
     const cursorY = y - centerY;
     const localX = cursorX * cos - cursorY * sin;
@@ -197,7 +200,7 @@ function initReactiveBackground() {
     }
   }
 
-  function paintPulses(now) {
+  function paintPulses(now, offset) {
     while (pulses.length && pulses[0].start !== null && now - pulses[0].start >= pulseDuration) pulses.shift();
     pulseCanvas.hidden = !pulses.length;
     if (!pulses.length) return;
@@ -231,7 +234,7 @@ function initReactiveBackground() {
       pulseContext.rotate(-rotation);
       const inner = Math.max(0, radius - 1.5 * band - ripple);
       const outer = radius + crestWidth * band + ripple;
-      drawDigits(pulseContext, pulse, outer, (distanceSquared, dx, dy) => {
+      drawDigits(pulseContext, pulse, outer, offset, (distanceSquared, dx, dy) => {
         if (distanceSquared < inner * inner || distanceSquared > outer * outer) return 0;
         const angle = Math.atan2(dy, dx) - rotation;
         const phase = (Math.sqrt(distanceSquared) - radius - offsetAt(angle)) / band;
@@ -246,9 +249,13 @@ function initReactiveBackground() {
 
   function paint(now) {
     frame = null;
-    paintPulses(now);
-    paintHover(now);
-    if (pulses.length || hoverDirty || leavingAt !== undefined) schedule();
+    const animation = pattern.getAnimations().find(effect => effect.animationName === 'binary-drift');
+    const progress = animation?.effect.getComputedTiming().progress ?? 0;
+    const offset = (progress - .5) * geometry.advance * signature.length;
+    const drifting = animation?.playState === 'running';
+    paintPulses(now, offset);
+    paintHover(now, offset, drifting);
+    if (pulses.length || hoverDirty || leavingAt !== undefined || (drifting && pointer && hoverLevel > 0)) schedule();
   }
 
   function schedule() {
@@ -341,7 +348,10 @@ function initReactiveBackground() {
   });
   forcedColors.addEventListener('change', () => forcedColors.matches ? clear() : refresh());
   if (toggle) {
-    new MutationObserver(() => { if (!canReact()) clear(); }).observe(toggle, {
+    new MutationObserver(() => {
+      background.toggleAttribute('data-paused', toggle.getAttribute('aria-pressed') === 'true');
+      if (!canReact()) clear();
+    }).observe(toggle, {
       attributes: true,
       attributeFilter: ['aria-pressed'],
     });
@@ -349,7 +359,7 @@ function initReactiveBackground() {
   return refresh;
 }
 
-const refreshReactive = background.hasAttribute('data-reactive') ? initReactiveBackground() : null;
+const refreshReactive = reactive ? initReactiveBackground() : null;
 new ResizeObserver(() => {
   renderPattern();
   refreshReactive?.();
