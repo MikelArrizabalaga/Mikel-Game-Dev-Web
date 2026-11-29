@@ -74,7 +74,7 @@
 
     "contact.intro": ["Kontatu posta elektronikoz zer sortu edo hobetu nahi duzun, zein plataformatarako eta zein epetan.", "Email me what you’d like to build or improve, the target platform and your timeline."],
     "contact.data": ["Nola tratatzen ditudan zure kontaktu-datuak", "How I handle your contact information"],
-    "contact.write": ["Idatzi mezu bat", "Email me"],
+    "contact.write": ["Idatzi Gmailen", "Email me in Gmail"],
     "contact.subject": ["Enkargu bati buruzko kontsulta", "Project enquiry"],
 
     "work.title": ["Bideojokoen, VRaren eta arte teknikoaren portfolioa | Mikel Arrizabalaga", "Game, VR and Technical Art Portfolio | Mikel Arrizabalaga"],
@@ -180,7 +180,7 @@
     "legal.externalDetail": ["Esteka batzuek Steam, ArtStation edo GitHub bezalako plataformetako fitxetara eta laginetara eramaten dute. Orri horiek bisitatzean, plataforma bakoitzaren baldintzak eta politikak aplikatzen dira. {1:Pribatutasun-politikan} azaltzen dut nola tratatzen ditudan posta elektronikoz jasotzen ditudan kontsultak.", "Some links lead to listings and samples on platforms such as Steam, ArtStation or GitHub. Their own terms and policies apply when you visit those pages. The {1:privacy policy} explains how I handle enquiries received by email."],
 
     "privacy.controller": ["Mikel Arrizabalaga Munduate naiz, eta posta elektronikoz jasotzen ditudan kontsulten tratamenduaren arduraduna naiz. {1:arrizamikel@gmail.com} helbidera idatz dezakezu, edo nire helbidea {2:lege-oharrean} kontsultatu.", "I’m Mikel Arrizabalaga Munduate, the data controller for enquiries I receive by email. You can contact me at {1:arrizamikel@gmail.com} or find my address in the {2:legal notice}."],
-    "privacy.google": ["Kontakturako botoiak zure posta-aplikazioa irekitzen du. Mezuak Gmailen jasotzen ditut. Googlek jakinarazten du datuak Europako Esparru Ekonomikotik kanpo trata daitezkeela, eta transferentzietarako bermeak azaltzen ditu. Horien artean daude egokitasun-erabakiak eta EB-AEB Datuen Pribatutasun Esparrua. Ikusi {1:Googleren transferentzia-esparruak} eta {2:Googleren pribatutasun-politika}.", "The contact button opens your email app. I receive messages in Gmail. Google says data may be processed outside the European Economic Area and describes its transfer safeguards, including adequacy decisions and the EU–US Data Privacy Framework. See {1:Google’s transfer frameworks} and {2:Google’s privacy policy}."],
+    "privacy.google": ["Kontakturako botoiak Gmail beste fitxa batean irekitzen du. Mezuak Gmailen jasotzen ditut. Googlek jakinarazten du datuak Europako Esparru Ekonomikotik kanpo trata daitezkeela, eta transferentzietarako bermeak azaltzen ditu. Horien artean daude egokitasun-erabakiak eta EB-AEB Datuen Pribatutasun Esparrua. Ikusi {1:Googleren transferentzia-esparruak} eta {2:Googleren pribatutasun-politika}.", "The contact button opens Gmail in another tab. I receive messages in Gmail. Google says data may be processed outside the European Economic Area and describes its transfer safeguards, including adequacy decisions and the EU–US Data Privacy Framework. See {1:Google’s transfer frameworks} and {2:Google’s privacy policy}."],
     "privacy.github": ["Webgune publikoa GitHub Pagesen ostatatuta dago. GitHubek jakinarazten du bisitarien IP helbidea erregistratzen duela segurtasunagatik. Ikusi {1:GitHub Pagesen datu-bilketari buruzko informazioa}.", "The public site is hosted on GitHub Pages. GitHub says it logs visitors’ IP addresses for security. See {1:GitHub Pages’ information on data collection}."],
     "privacy.rightsDetail": ["Datuak eskuratzeko, zuzentzeko, ezabatzeko, tratamendua mugatzeko, aurka egiteko eta datuen eramangarritasunerako eskubideak balia ditzakezu, hala badagokio. Horretarako, idatzi {1:arrizamikel@gmail.com} helbidera. Halaber, erreklamazioa aurkez dezakezu {2:Datuak Babesteko Espainiako Agentzian}.", "You can request access, rectification, erasure, restriction, objection and portability where applicable. To exercise these rights, email {1:arrizamikel@gmail.com}. You can also lodge a complaint with the {2:Spanish Data Protection Agency}."],
   };
@@ -218,8 +218,15 @@
   translateAttribute('degrees', 'data-degrees');
 
   for (const link of document.querySelectorAll('[data-i18n-subject]')) {
-    const base = link.getAttribute('href').split('?')[0];
-    link.href = base + '?subject=' + encodeURIComponent(translate(link.dataset.i18nSubject));
+    const subject = translate(link.dataset.i18nSubject);
+    if (link.dataset.subjectParam) {
+      const url = new URL(link.href);
+      url.searchParams.set(link.dataset.subjectParam, subject);
+      link.href = url.href;
+    } else {
+      const base = link.getAttribute('href').split('?')[0];
+      link.href = base + '?subject=' + encodeURIComponent(subject);
+    }
   }
 
   for (const element of document.querySelectorAll('[data-i18n-rich]')) {

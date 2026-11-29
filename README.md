@@ -8,7 +8,7 @@ Abre `index.html` directamente o ejecuta `node dev-server.mjs` desde la carpeta 
 
 `index.html` reúne la portada, los servicios y el contacto. `proyectos.html` contiene el catálogo. `styles.css` define el diseño adaptable. `binary-background.js` dibuja el fondo. `binary-reveal.js` escribe bits al entrar el texto en pantalla y los descifra. El texto sigue legible mientras permanece a la vista. `app.js` controla la navegación y las pestañas de servicios. `shader-preview.js` dibuja la muestra interactiva del polígono con WebGL.
 
-El contacto abre un borrador en la aplicación de correo del visitante mediante un enlace `mailto:`. El pie enlaza el [aviso legal](aviso-legal.html) y la [política de privacidad](privacidad.html).
+El botón de contacto abre Gmail en otra pestaña con el destinatario y el asunto del encargo ya rellenados. La dirección también aparece debajo del botón. El pie enlaza el [aviso legal](aviso-legal.html) y la [política de privacidad](privacidad.html).
 
 La [imagen para compartir](assets/social-preview.png) mide 1200 × 630 píxeles y usa la URL pública en los metadatos de la página.
 
