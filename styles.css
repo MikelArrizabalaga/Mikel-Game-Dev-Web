@@ -446,23 +446,35 @@ h3 { font-size: clamp(1.25rem, 2.25vw, 1.75rem); line-height: 1.2; letter-spacin
 
 .contact-panel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--card-gap) clamp(28px, 5vw, 60px); padding: var(--panel-pad); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .contact-panel p { margin-top: 9px; }
-.contact-links {
+.contact-options { display: grid; align-content: center; gap: 12px; }
+.contact-actions {
   display: flex;
   flex-wrap: wrap;
-  align-content: center;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 8px;
 }
-.contact-links li:first-child { flex-basis: 100%; }
-.contact-links .button { display: flex; text-align: center; }
-.contact-links a:not(.button) { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 650; text-underline-offset: 4px; }
-.contact-links a:not(.button):hover { color: var(--action); }
-.contact-links a > span[aria-hidden="true"] { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 4px; color: var(--action); font-size: .875rem; text-decoration: none; }
-.contact-address { color: var(--muted); overflow-wrap: anywhere; }
+.contact-actions .button { flex: 1 1 10rem; text-align: center; }
+.contact-panel .contact-address { margin: 0 0 8px; overflow-wrap: anywhere; }
+.contact-social { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; font-weight: 650; text-underline-offset: 4px; }
+.contact-social:hover { color: var(--action); }
+.contact-form { display: grid; row-gap: 8px; }
+.contact-form label { font-size: .9375rem; font-weight: 650; }
+.contact-form :is(input[type="email"], textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form :is(textarea, .button) { margin-bottom: 4px; }
+.contact-form .button:disabled { opacity: .65; cursor: wait; }
+.contact-panel .contact-status { margin: 0; font-size: .875rem; }
+.contact-status:not(:has([data-state]:not([hidden]))) { height: 0; }
+.contact-direct .contact-status:has([data-state]:not([hidden])) { margin-top: 6px; }
 
 .email-link { display: inline-block; margin-top: 4px; color: var(--action); font-weight: 680; text-underline-offset: 4px; }
 

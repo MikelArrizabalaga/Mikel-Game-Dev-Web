@@ -72,9 +72,18 @@
     "process.handover": ["Entrega prestatzen dut", "I prepare the handover"],
     "process.handoverDetail": ["Adostutako kodea edo baliabideak entregatzen ditut, zure taldeak integratu ahal izateko jarraibideekin batera.", "I deliver the agreed code or assets with instructions so your team can integrate them."],
 
-    "contact.intro": ["Kontatu posta elektronikoz zer sortu edo hobetu nahi duzun, zein plataformatarako eta zein epetan.", "Email me what you’d like to build or improve, the target platform and your timeline."],
+    "contact.intro": ["Kontatu zer sortu edo hobetu nahi duzun, zein plataformatarako eta zein epetan.", "Tell me what you’d like to build or improve, the target platform and your timeline."],
     "contact.data": ["Nola tratatzen ditudan zure kontaktu-datuak", "How I handle your contact information"],
-    "contact.write": ["Idatzi Gmailen", "Email me in Gmail"],
+    "contact.write": ["Ireki posta-aplikazioa", "Open my email app"],
+    "contact.copy": ["Kopiatu helbidea", "Copy email address"],
+    "contact.copied": ["Helbidea kopiatu da.", "Email address copied."],
+    "contact.copyManual": ["Kopiatu hautatutako helbidea.", "Copy the selected email address."],
+    "contact.email": ["Zure helbide elektronikoa", "Your email address"],
+    "contact.message": ["Zure mezua", "Your message"],
+    "contact.send": ["Bidali mezua", "Send message"],
+    "contact.sending": ["Bidaltzen…", "Sending…"],
+    "contact.sent": ["Mezua bidali da. Posta elektronikoz erantzungo dizut.", "Message sent. I’ll reply by email."],
+    "contact.sendError": ["Ezin izan da bidalketa baieztatu. Zure mezuak hemen jarraitzen du. Saiatu berriro edo idatzi posta elektronikoz.", "I couldn’t confirm delivery. Your message is still here. Try again or email me directly."],
     "contact.subject": ["Enkargu bati buruzko kontsulta", "Project enquiry"],
 
     "work.title": ["Bideojokoen, VRaren eta arte teknikoaren portfolioa | Mikel Arrizabalaga", "Game, VR and Technical Art Portfolio | Mikel Arrizabalaga"],
@@ -180,7 +189,8 @@
     "legal.externalDetail": ["Esteka batzuek Steam, ArtStation edo GitHub bezalako plataformetako fitxetara eta laginetara eramaten dute. Orri horiek bisitatzean, plataforma bakoitzaren baldintzak eta politikak aplikatzen dira. {1:Pribatutasun-politikan} azaltzen dut nola tratatzen ditudan posta elektronikoz jasotzen ditudan kontsultak.", "Some links lead to listings and samples on platforms such as Steam, ArtStation or GitHub. Their own terms and policies apply when you visit those pages. The {1:privacy policy} explains how I handle enquiries received by email."],
 
     "privacy.controller": ["Mikel Arrizabalaga Munduate naiz, eta posta elektronikoz jasotzen ditudan kontsulten tratamenduaren arduraduna naiz. {1:arrizamikel@gmail.com} helbidera idatz dezakezu, edo nire helbidea {2:lege-oharrean} kontsultatu.", "I’m Mikel Arrizabalaga Munduate, the data controller for enquiries I receive by email. You can contact me at {1:arrizamikel@gmail.com} or find my address in the {2:legal notice}."],
-    "privacy.google": ["Kontakturako botoiak Gmail beste fitxa batean irekitzen du. Mezuak Gmailen jasotzen ditut. Googlek jakinarazten du datuak Europako Esparru Ekonomikotik kanpo trata daitezkeela, eta transferentzietarako bermeak azaltzen ditu. Horien artean daude egokitasun-erabakiak eta EB-AEB Datuen Pribatutasun Esparrua. Ikusi {1:Googleren transferentzia-esparruak} eta {2:Googleren pribatutasun-politika}.", "The contact button opens Gmail in another tab. I receive messages in Gmail. Google says data may be processed outside the European Economic Area and describes its transfer safeguards, including adequacy decisions and the EU–US Data Privacy Framework. See {1:Google’s transfer frameworks} and {2:Google’s privacy policy}."],
+    "privacy.google": ["Mezuak Gmailen jasotzen ditut. Googlek jakinarazten du datuak Europako Esparru Ekonomikotik kanpo trata daitezkeela, eta transferentzietarako bermeak azaltzen ditu. Horien artean daude egokitasun-erabakiak eta EB-AEB Datuen Pribatutasun Esparrua. Ikusi {1:Googleren transferentzia-esparruak} eta {2:Googleren pribatutasun-politika}.", "I receive messages in Gmail. Google says data may be processed outside the European Economic Area and describes its transfer safeguards, including adequacy decisions and the EU–US Data Privacy Framework. See {1:Google’s transfer frameworks} and {2:Google’s privacy policy}."],
+    "privacy.formspree": ["Kontaktu-inprimakia erabiltzen baduzu, Formspreek zure helbide elektronikoa eta mezua tratatzen ditu kontsulta niri helarazteko. Formspreek dio datuak Estatu Batuetan eta jarduten duen beste herrialde batzuetan trata ditzakeela. Haren {1:pribatutasun-politika} kontsulta dezakezu, edo zuzenean idatzi posta elektronikoz.", "If you use the contact form, Formspree processes your email address and message to deliver your enquiry to me. Formspree says that it may process data in the United States and other countries where it operates. See its {1:privacy policy} or email me directly."],
     "privacy.github": ["Webgune publikoa GitHub Pagesen ostatatuta dago. GitHubek jakinarazten du bisitarien IP helbidea erregistratzen duela segurtasunagatik. Ikusi {1:GitHub Pagesen datu-bilketari buruzko informazioa}.", "The public site is hosted on GitHub Pages. GitHub says it logs visitors’ IP addresses for security. See {1:GitHub Pages’ information on data collection}."],
     "privacy.rightsDetail": ["Datuak eskuratzeko, zuzentzeko, ezabatzeko, tratamendua mugatzeko, aurka egiteko eta datuen eramangarritasunerako eskubideak balia ditzakezu, hala badagokio. Horretarako, idatzi {1:arrizamikel@gmail.com} helbidera. Halaber, erreklamazioa aurkez dezakezu {2:Datuak Babesteko Espainiako Agentzian}.", "You can request access, rectification, erasure, restriction, objection and portability where applicable. To exercise these rights, email {1:arrizamikel@gmail.com}. You can also lodge a complaint with the {2:Spanish Data Protection Agency}."],
   };
@@ -219,14 +229,8 @@
 
   for (const link of document.querySelectorAll('[data-i18n-subject]')) {
     const subject = translate(link.dataset.i18nSubject);
-    if (link.dataset.subjectParam) {
-      const url = new URL(link.href);
-      url.searchParams.set(link.dataset.subjectParam, subject);
-      link.href = url.href;
-    } else {
-      const base = link.getAttribute('href').split('?')[0];
-      link.href = base + '?subject=' + encodeURIComponent(subject);
-    }
+    const base = link.getAttribute('href').split('?')[0];
+    link.href = base + '?subject=' + encodeURIComponent(subject);
   }
 
   for (const element of document.querySelectorAll('[data-i18n-rich]')) {

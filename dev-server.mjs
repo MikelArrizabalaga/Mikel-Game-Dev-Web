@@ -14,6 +14,7 @@ const files = new Map([
   ['/binary-background.js', ['binary-background.js', 'text/javascript; charset=utf-8']],
   ['/binary-reveal.js', ['binary-reveal.js', 'text/javascript; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
+  ['/contact.js', ['contact.js', 'text/javascript; charset=utf-8']],
   ['/shader-preview.js', ['shader-preview.js', 'text/javascript; charset=utf-8']],
   ['/assets/favicon-ma.png', ['assets/favicon-ma.png', 'image/png']],
   ['/assets/social-preview.png', ['assets/social-preview.png', 'image/png']],
