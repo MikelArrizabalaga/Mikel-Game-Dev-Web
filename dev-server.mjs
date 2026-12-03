@@ -21,8 +21,6 @@ const files = new Map([
   ['/assets/the-next-stop.jpg', ['assets/the-next-stop.jpg', 'image/jpeg']],
   ['/assets/the-next-stop.webp', ['assets/the-next-stop.webp', 'image/webp']],
   ['/assets/dont-anger-the-boss.webp', ['assets/dont-anger-the-boss.webp', 'image/webp']],
-  ['/assets/res-vr.webp', ['assets/res-vr.webp', 'image/webp']],
-  ['/assets/previr-ctx.webp', ['assets/previr-ctx.webp', 'image/webp']],
   ['/assets/eli-k-on.webp', ['assets/eli-k-on.webp', 'image/webp']],
   ['/assets/bio-tutorial.webp', ['assets/bio-tutorial.webp', 'image/webp']],
   ['/assets/vuela-liz.webp', ['assets/vuela-liz.webp', 'image/webp']],

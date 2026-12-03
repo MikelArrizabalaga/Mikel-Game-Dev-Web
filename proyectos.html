@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio de Mikel Arrizabalaga. Descubre su aportación en The Next Stop y PREVIR-CTX, y sus muestras de shaders y VFX en Unity y Unreal Engine 5." data-i18n-content="work.description">
+  <meta name="description" content="Portfolio de Mikel Arrizabalaga. Descubre su aportación en The Next Stop y en proyectos de realidad virtual, y sus muestras de shaders y VFX en Unity y Unreal Engine 5." data-i18n-content="work.description">
   <meta name="theme-color" content="#ffffff">
   <title data-i18n="work.title">Portfolio de videojuegos, VR y Technical Art | Mikel Arrizabalaga</title>
   <link rel="canonical" href="https://mikelarrizabalaga.github.io/Mikel-Game-Dev-Web/proyectos.html">
@@ -11,7 +11,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://mikelarrizabalaga.github.io/Mikel-Game-Dev-Web/proyectos.html">
   <meta property="og:title" content="Portfolio de videojuegos, VR y Technical Art · Mikel Arrizabalaga" data-i18n-content="work.socialTitle">
-  <meta property="og:description" content="Mi trabajo en The Next Stop y PREVIR-CTX, y muestras de shaders y VFX en Unity y Unreal Engine 5." data-i18n-content="work.socialDescription">
+  <meta property="og:description" content="Mi trabajo en The Next Stop y en proyectos de realidad virtual, con muestras de shaders y VFX en Unity y Unreal Engine 5." data-i18n-content="work.socialDescription">
   <meta property="og:image" content="https://mikelarrizabalaga.github.io/Mikel-Game-Dev-Web/assets/social-preview.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -20,12 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-ma.png">
   <script src="theme.js"></script>
-  <script src="i18n.js?v=2" defer></script>
+  <script src="i18n.js?v=5" defer></script>
   <link rel="stylesheet" href="styles.css?v=25">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <script src="binary-background.js?v=15" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=9" defer></script>
   <script src="shader-preview.js?v=2" defer></script>
   <script src="binary-reveal.js?v=9" defer></script>
 </head>
@@ -95,31 +95,30 @@
       <section class="work-group" id="realidad-virtual" aria-labelledby="vr-title">
         <div class="work-group-heading">
           <h2 id="vr-title" data-i18n="common.vr">Realidad virtual</h2>
-          <p data-i18n="work.bioContext">Proyectos para BIO-CRUCES</p>
         </div>
         <div class="work-grid">
-          <article class="work-card" aria-labelledby="res-vr-title">
-            <img class="work-card-image" src="assets/res-vr.webp" width="960" height="566" loading="lazy" decoding="async" alt="Sala de reanimación de RES-VR con una paciente simulada y un selector de rol" data-i18n-alt="work.resAlt">
-            <h3 id="res-vr-title">RES-VR</h3>
-            <p class="work-tech" data-i18n="work.programming">Programación</p>
-            <p data-i18n="work.resDescription">Trabajé en la programación de una sala de reanimación en realidad virtual. El personal médico y de enfermería puede practicar su respuesta en simulaciones basadas en casos reales.</p>
+          <article class="work-card" aria-labelledby="resuscitation-title">
+            <h3 id="resuscitation-title" data-i18n="work.resuscitationTitle">Simulador de reanimación</h3>
+            <p class="work-tech"><span data-i18n="work.programming">Programación</span> · VIROO</p>
+            <p data-i18n="work.resuscitationDescription">Programé una simulación en realidad virtual para que el personal sanitario practicara maniobras de reanimación.</p>
           </article>
-          <article class="work-card" aria-labelledby="previr-ctx-title">
-            <img class="work-card-image" src="assets/previr-ctx.webp" width="960" height="678" loading="lazy" decoding="async" alt="Modelo anatómico 3D y panel de control de PREVIR-CTX" data-i18n-alt="work.previrAlt">
-            <h3 id="previr-ctx-title">PREVIR-CTX</h3>
-            <p class="work-tech" data-i18n="work.programmingArt">Programación y arte técnico</p>
-            <p data-i18n="work.previrDescription">Colaboré en el desarrollo de un entorno virtual que permite importar modelos 3D de órganos con afecciones, como tumores. El equipo quirúrgico puede explorar la anatomía y ensayar posibles abordajes antes de operar. Virtualware adquirió posteriormente el proyecto.</p>
+          <article class="work-card" aria-labelledby="surgical-planning-title">
+            <h3 id="surgical-planning-title" data-i18n="work.surgicalPlanningTitle">Simulador de planificación quirúrgica</h3>
+            <p class="work-tech"><span data-i18n="work.programmingArt">Programación y arte técnico</span> · VIROO</p>
+            <p data-i18n="work.surgicalPlanningDescription">Colaboré en el desarrollo de un simulador de realidad virtual para preparar intervenciones quirúrgicas.</p>
           </article>
           <article class="work-card" aria-labelledby="nutri-score-title">
             <img class="work-card-image" src="assets/eli-k-on.webp" width="960" height="540" loading="lazy" decoding="async" alt="Portada de Eli-K-On con los personajes del concurso de cocina" data-i18n-alt="work.eliAlt">
+            <p class="work-context" data-i18n="work.bioContext">Para BIO-CRUCES</p>
             <h3 id="nutri-score-title">Eli-K-On (NUTRI-SCORE)</h3>
             <p class="work-tech" data-i18n="work.programmingArt">Programación y arte técnico</p>
             <p data-i18n="work.eliDescription">Trabajé en un videojuego educativo para jóvenes de 8 a 16 años. El reto consiste en elegir ingredientes y cocinarlos para conseguir la mayor puntuación de salud posible.</p>
           </article>
           <article class="work-card" aria-labelledby="bio-tutorial-title">
             <img class="work-card-image" src="assets/bio-tutorial.webp" width="960" height="494" loading="lazy" decoding="async" alt="Robot guía de BIO-Tutorial en un entorno de realidad virtual" data-i18n-alt="work.tutorialAlt">
+            <p class="work-context" data-i18n="work.bioContext">Para BIO-CRUCES</p>
             <h3 id="bio-tutorial-title">BIO-Tutorial</h3>
-            <p class="work-tech" data-i18n="work.programmingArt">Programación y arte técnico</p>
+            <p class="work-tech"><span data-i18n="work.programmingArt">Programación y arte técnico</span> · VIROO</p>
             <p data-i18n="work.tutorialDescription">Colaboré en una experiencia de iniciación a los controles de realidad virtual. Incluye tres en raya contra la máquina, baloncesto y otros minijuegos para familiarizarse con el entorno.</p>
           </article>
         </div>

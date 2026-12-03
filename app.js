@@ -96,7 +96,7 @@ function initNavigation() {
   if (!document.getElementById('trabajos')) return;
   const oldProjectLinks = new Set([
     'next-stop-title', 'dont-anger-title', 'shader-work-title', 'realidad-virtual', 'vr-title',
-    'res-vr-title', 'previr-ctx-title', 'nutri-score-title', 'bio-tutorial-title',
+    'nutri-score-title', 'bio-tutorial-title',
     'juegos-y-aplicaciones', 'games-apps-title', 'vuela-liz-title', 'hur-title',
     'sopa-de-letras-title', 'pintxo-survivor-title', 'runner-didactico-title',
   ]);

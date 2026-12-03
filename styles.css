@@ -302,6 +302,7 @@ button { cursor: pointer; }
 .featured-project > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
 .featured-project > .app-cover { object-fit: contain; padding: 16px; background: var(--pale); }
 .featured-project > div { padding: clamp(16px, 2vw, 26px); }
+.featured-project-text > div { grid-column: 1 / -1; align-self: center; }
 .featured-project h3 { margin: 12px 0 8px; }
 .featured-project-lead h3 { font-size: clamp(1.45rem, 2.6vw, 2rem); }
 @media (min-width: 920px) {
